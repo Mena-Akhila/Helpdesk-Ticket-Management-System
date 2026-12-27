@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+        }
+
+        form {
+            max-width: 350px;
+            margin: 60px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        input,
+        button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+        }
+
+        button {
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <form method="POST">
+        <h2>Create an Account</h2>
+
+        {% if message %}
+        <p>{{ message }}</p>
+        {% endif %}
+
+        <label>Full name</label>
+        <input type="text" name="name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="8" required>
+
+        <button type="submit">Register</button>
+        <a href="/">Back to Home</a>
+    </form>
+</body>
+
+</html>

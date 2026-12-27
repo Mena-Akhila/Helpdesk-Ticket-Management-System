@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Helpdesk Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e9ecef;
+            text-align: center;
+        }
+
+        header {
+            background-color: #1764c2;
+            color: white;
+            padding: 25px;
+        }
+
+        .dashboard {
+            margin: 100px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #1764c2;
+            font-size: 36px;
+        }
+
+        p {
+            font-size: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1764c2;
+            color: white;
+            padding: 15px 25px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #104b94;
+        }
+
+        .logout {
+            background-color: #dc3545;
+        }
+
+        .logout:hover {
+            background-color: #b02a37;
+        }
+
+        .notification {
+            background-color: #fff3cd;
+            color: #664d03;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Helpdesk Dashboard</h1>
+    </header>
+
+    <div class="dashboard">
+
+        <h2>Welcome, {{ name }}!</h2>
+
+        <h2>User Dashboard</h2>
+
+        <p>Manage your support tickets here.</p>
+        {% if unread_count is defined and unread_count > 0 %}
+        <div class="notification">
+            🔔 You have {{ unread_count }} unread admin replies.
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('create_ticket') }}" class="btn">
+            Create Ticket
+        </a>
+
+
+        <a href="{{ url_for('my_tickets') }}" class="btn">
+            My Tickets
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="btn logout">Logout</a>
+
+    </div>
+
+</body>
+
+</html>
