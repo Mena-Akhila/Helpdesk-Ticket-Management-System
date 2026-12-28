@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <title>Login</title>
     <style>
@@ -7,6 +8,7 @@
             font-family: Arial, sans-serif;
             background: #f0f4f8;
         }
+
         form {
             max-width: 350px;
             margin: 60px auto;
@@ -14,12 +16,15 @@
             background: white;
             border-radius: 10px;
         }
-        input, button {
+
+        input,
+        button {
             box-sizing: border-box;
             width: 100%;
             padding: 12px;
             margin: 8px 0 16px;
         }
+
         button {
             background: #1565c0;
             color: white;
@@ -27,17 +32,19 @@
             border-radius: 5px;
             cursor: pointer;
         }
+
         p {
             color: red;
         }
     </style>
 </head>
+
 <body>
     <form method="POST">
         <h2>User Login</h2>
 
         {% if message %}
-            <p>{{ message }}</p>
+        <p>{{ message }}</p>
         {% endif %}
 
         <label>Email</label>
@@ -53,4 +60,5 @@
         <a href="/">Back to Home</a>
     </form>
 </body>
+
 </html>

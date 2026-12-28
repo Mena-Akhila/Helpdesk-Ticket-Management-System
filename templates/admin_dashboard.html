@@ -275,7 +275,50 @@
     <a href="{{ url_for('logout') }}" class="btn logout">
         Logout
     </a>
+    <script>
+        const statusFilter = document.getElementById("status-filter");
+        const priorityFilter = document.getElementById("priority-filter");
+        const searchInput = document.getElementById("search-ticket");
 
+        function filterTickets() {
+            const status = statusFilter.value;
+            const priority = priorityFilter.value;
+            const search = searchInput.value.toLowerCase();
+
+            const rows = document.querySelectorAll(".tickets-table tr");
+            let count = 0;
+
+            rows.forEach((row, index) => {
+                if (index === 0) return;
+
+                const cells = row.querySelectorAll("td");
+                const ticketStatus = cells[4].textContent.trim();
+                const ticketPriority = cells[3].textContent.trim();
+                const text = row.textContent.toLowerCase();
+
+                const match =
+                    (status === "All" || status === ticketStatus) &&
+                    (priority === "All" || priority === ticketPriority) &&
+                    text.includes(search);
+
+                row.style.display = match ? "" : "none";
+
+                if (match) count++;
+            });
+
+            document.getElementById("ticket-count").textContent =
+                "Showing " + count + " tickets";
+
+            document.getElementById("no-tickets").style.display =
+                count === 0 ? "block" : "none";
+        }
+
+        statusFilter.addEventListener("change", filterTickets);
+        priorityFilter.addEventListener("change", filterTickets);
+        searchInput.addEventListener("input", filterTickets);
+
+        filterTickets();
+    </script>
 </body>
 
 </html>
